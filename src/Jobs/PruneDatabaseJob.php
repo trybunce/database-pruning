@@ -10,7 +10,6 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
-use Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException;
 
 class PruneDatabaseJob implements ShouldQueue
 {
@@ -25,8 +24,6 @@ class PruneDatabaseJob implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @throws PhpVersionNotSupportedException
      */
     public function __invoke(): void
     {

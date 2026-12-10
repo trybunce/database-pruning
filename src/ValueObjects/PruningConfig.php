@@ -9,7 +9,6 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException;
 use Laravel\SerializableClosure\SerializableClosure;
 
 class PruningConfig
@@ -84,9 +83,6 @@ class PruningConfig
         return md5($query->toSql().print_r($query->getBindings(), true));
     }
 
-    /**
-     * @throws PhpVersionNotSupportedException
-     */
     public function stopWhen(Closure $closure): void
     {
         $wrapper = new SerializableClosure($closure);
@@ -94,9 +90,6 @@ class PruningConfig
         $this->stopWhen = serialize($wrapper);
     }
 
-    /**
-     * @throws PhpVersionNotSupportedException
-     */
     public function shouldContinuePruning(): bool
     {
         $wrapper = unserialize($this->stopWhen);
